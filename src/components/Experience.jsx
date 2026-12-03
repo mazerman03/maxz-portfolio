@@ -1,79 +1,70 @@
-import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
-import { motion } from 'framer-motion';
-import 'react-vertical-timeline-component/style.min.css';
+import { experiences } from "../constants";
+import Reveal from "./ui/Reveal";
+import Section from "./ui/Section";
 
-import { styles } from '../styles';
-import {experiences} from '../constants';
-import { SectionWrapper } from '../hoc';
-import { textVariant } from '../utils/motion';
+const ExperienceCard = ({ experience }) => (
+  <Reveal as="li" className="relative pl-14 sm:pl-[4.5rem]">
+    <img
+      src={experience.icon}
+      alt=""
+      loading="lazy"
+      className="absolute left-0 top-1 h-10 w-10 rounded-xl object-cover ring-1 ring-line-strong sm:h-12 sm:w-12"
+    />
+    <article className="card card-hover p-5 sm:p-6">
+      <header className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <div className="min-w-0">
+          <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg font-semibold text-white sm:text-xl">
+            {experience.title}
+            {experience.current ? <span className="chip-accent py-0.5">Current</span> : null}
+          </h3>
+          <p className="mt-1 text-[15px] text-secondary">
+            <span className="font-medium text-accent-bright">{experience.company_name}</span>
+            <span aria-hidden="true" className="mx-2 text-line-strong">
+              /
+            </span>
+            {experience.location}
+          </p>
+        </div>
+        <p className="shrink-0 font-mono text-sm text-muted sm:pt-1.5">{experience.date}</p>
+      </header>
 
-const ExperienceCard = ({ experience }) => {
-  return (
-  <VerticalTimelineElement
-    contentStyle={{ background: '#1d1836', color: '#fff'}}
-    contentArrowStyle={{ borderRight: '7px solid #232631'}}
-    date = {experience.date}
-    iconStyle={{ background: experience.iconBg}}
-    icon={
-      <div className="flex justify-center items-center w-full h-full">
-        <img 
-          src={experience.icon} 
-          alt={experience.company_name}
-          className="w-[60%] h-[60%] object-contain"
-        
-        />
+      <ul className="mt-4 space-y-2.5">
+        {experience.points.map((point) => (
+          <li
+            key={point}
+            className="relative pl-5 text-[15px] leading-relaxed text-secondary before:absolute before:left-0 before:top-[0.72em] before:h-px before:w-2.5 before:bg-accent"
+          >
+            {point}
+          </li>
+        ))}
+      </ul>
 
-      </div>
-    }
-  >
-
-   <div>
-      <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
-      <p className="text-secondary text-[16px] font-semibold"
-        style={{margin: 0}}
-      >
-        {experience.company_name}</p>
-   </div>
-
-   <ul className="mt-5 list-disc ml-5 space-y-2">
-    {experience.points.map((point, index) => (
-
-      <li 
-        key={`experience-point-${index}`}
-        className="text-white-100 text-[14px] pl-1 tracking-wider"
-      > 
-      {point}
-      </li>
-    ))}
-   </ul>
-
-
-  </VerticalTimelineElement>
-)}
-
-
-const Experience = () => {
-  return (
-    <>
-    <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>What I have done so far</p>
-        <h2 className={styles.sectionHeadText}>Professional Experience.</h2>
-
-    </motion.div>
-    
-    <div className="mt-20 flex flex-col">
-      <VerticalTimeline>
-        {experiences.map((experience, index) => (
-
-          <ExperienceCard key={index} experience={experience} />
+      {experience.tags?.length ? (
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+          {experience.tags.map((tag) => (
+            <li key={tag} className="chip">
+              {tag}
+            </li>
           ))}
+        </ul>
+      ) : null}
+    </article>
+  </Reveal>
+);
 
-      </VerticalTimeline>
+const Experience = () => (
+  <Section
+    id="work"
+    label="experience"
+    title="Where I've worked."
+    lead="Six roles across fintech, big tech, enterprise software and research, most recently at BlackRock."
+  >
+    <ol className="relative mt-14 space-y-6 before:absolute before:bottom-8 before:left-5 before:top-8 before:w-px before:bg-line sm:before:left-6">
+      {experiences.map((experience) => (
+        <ExperienceCard key={`${experience.company_name}-${experience.date}`} experience={experience} />
+      ))}
+    </ol>
+  </Section>
+);
 
-    </div>
-    
-    </>
-  )
-}
-
-export default SectionWrapper(Experience, "work") 
+export default Experience;

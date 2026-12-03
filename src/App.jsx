@@ -1,26 +1,37 @@
-import { BrowserRouter } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 
-import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works, StarsCanvas } from './components'; 
-const App = () => {
-  return (
-    <BrowserRouter>
-      <div className="relative z-0 bg-primary">
-        <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-            <Navbar />
-            <Hero />
-        </div>
+import {
+  About,
+  Contact,
+  Experience,
+  Footer,
+  Hero,
+  Navbar,
+  Projects,
+  Skills,
+  Testimonials,
+} from "./components";
+
+const App = () => (
+  // reducedMotion="user" turns off transform animations for visitors who prefer reduced motion.
+  <MotionConfig reducedMotion="user">
+    <a href="#main" className="skip-link">
+      Skip to content
+    </a>
+    <div className="relative min-h-screen overflow-x-clip bg-primary">
+      <Navbar />
+      <main id="main" tabIndex={-1} className="focus:outline-none">
+        <Hero />
         <About />
         <Experience />
-        <Tech />
-        <Works />
-        <Feedbacks />
-        <div className="relative z-0">
-          <Contact />
-          <StarsCanvas />
-        </div>
-      </div>
-    </BrowserRouter>
-  )
-}
+        <Skills />
+        <Projects />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  </MotionConfig>
+);
 
-export default App
+export default App;

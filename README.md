@@ -14,10 +14,34 @@ Welcome to my portfolio website! This project serves as both my **online resume*
 
 ## Technologies Used
 
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Styling**: TailwindCSS for a modern UI
+- **Frontend**: React 18 + Vite
+- **Styling**: Tailwind CSS (black & green theme, Geist / Geist Mono fonts)
+- **3D**: Three.js via React Three Fiber and drei (lazy-loaded procedural scenes: a BBOB-style optimization landscape and the Lorenz attractor)
+- **Animation**: Framer Motion (respects `prefers-reduced-motion`)
+- **Contact form**: EmailJS
 - **Hosting**: Deployed to Hostinger
 - **Version Control**: Git and GitHub for source code management
+
+---
+
+## Development
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run lint
+npm run build    # outputs to dist/
+```
+
+Site content (experience, projects, skills) lives in `src/constants/index.js`.
+
+---
+
+## Credits
+
+- 3D chess knight and king: extracted from ["A Beautiful Game"](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ABeautifulGame)
+  (© 2020 ASWF / MaterialX Project, © 2022 Ed Mackey), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  See `public/models/CREDITS.md` for the changes made.
 
 ---
 

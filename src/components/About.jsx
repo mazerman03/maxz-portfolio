@@ -1,65 +1,42 @@
-import React from 'react'
-import Tilt from 'react-parallax-tilt';
-import { motion } from 'framer-motion';
+import { services } from "../constants";
+import { icons } from "./iconMap";
+import Reveal from "./ui/Reveal";
+import Section from "./ui/Section";
 
-import { styles } from '../styles';
-import { services } from '../constants';
-import { fadeIn, textVariant } from '../utils/motion';
-import { SectionWrapper } from '../hoc';
-const ServiceCard = ({ index, title, icon}) => {
+const ServiceCard = ({ index, title, description, icon }) => {
+  const Icon = icons[icon];
   return (
-    <Tilt className="xs:w-[250px] w-full">
-      <motion.div
-        variants={fadeIn("right", "spring", 0.5*index, 0.75)}
-        className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
-      >
-          <div 
-            options={{
-              max: 45,
-              scale: 1,
-              speed: 450
-            }}
-            className="bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col"
-          >
-            <img src={icon} alt={title} className="w-16 h-16 object-contain" />
-            <h3 className="text-white text-[20px] font-bold text-center">{title}</h3>
-          </div>
+    <Reveal as="li" delay={index * 0.06} className="card card-hover p-6">
+      <span className="grid h-11 w-11 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+        <Icon className="h-5 w-5" />
+      </span>
+      <h3 className="mt-5 font-semibold leading-snug text-white">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-secondary">{description}</p>
+    </Reveal>
+  );
+};
 
-      </motion.div>
+const About = () => (
+  <Section id="about" label="about" title="Overview.">
+    <Reveal className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-secondary sm:text-lg">
+      <p>
+        Hi, I&apos;m Max, a software engineer who loves building backend systems, AI agents, and cloud tooling.
+        I&apos;m currently a <span className="text-white">Software Engineer Intern at BlackRock</span>, working on
+        high-volume trade-compliance systems and AI-driven automation.
+      </p>
+      <p>
+        Before that I was at <span className="text-white">Microsoft</span>, building AI agents that help engineers
+        investigate production incidents. Outside of work I&apos;m involved with the mathematical and informatics
+        olympiads, and I&apos;m drawn to the mathematical study of complex dynamical systems.
+      </p>
+    </Reveal>
 
-    </Tilt>
-  )
-
-}
-const About = () => {
-  return (
-    <>
-    <motion.div variants={textVariant()}>
-      <p className={styles.sectionSubText}>Introduction</p>
-      <h2 className={styles.sectionHeadText}>Overview.</h2>
-    </motion.div>
-    <motion.p
-    variants={fadeIn("", "", 0.1, 1)}
-    className= "mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
-    >
-      Hi, I’m Max. I’m passionate about coding, problem-solving, and turning data into meaningful insights. 
-      As a mentor for mathematical olympiads, I’ve guided students to embrace logical thinking and creative approaches
-      to challenges. I enjoy working on projects like AI tools, data analysis, and web apps, always looking for 
-      innovative ways to solve problems. I’m also a co-founder of MatesIDK, a community dedicated to making math and 
-      computer science accessible and exciting for everyone.
-    </motion.p>
-    <div className="mt-20 flex flex-wrap gap-10">
+    <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((service, index) => (
-        <ServiceCard key={service.title} index={index} {...service}/>
-
-
-
+        <ServiceCard key={service.title} index={index} {...service} />
       ))}
+    </ul>
+  </Section>
+);
 
-    </div>
-    
-    </>
-  )
-}
-
-export default SectionWrapper(About, "about")
+export default About;

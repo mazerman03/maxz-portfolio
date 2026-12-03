@@ -1,275 +1,219 @@
 import {
-    mobile,
-    backend,
-    creator,
-    web,
-    javascript,
-    jenkins,
-    typescript,
-    html,
-    aws,
-    azure,
-    csharp,
-    css,
-    postman,
-    python,
-    reactjs,
-    redux,
-    sql,
-    tailwind,
-    nodejs,
-    mongodb,
-    git,
-    figma,
-    docker,
-    steelcase,
-    omm,
-    epicor,
-    flaskdocker,
-    anomalydetector,
-    atratohack,
-    marianagarza,
-    diegocastaneda,
-    emiliohernandez,
-    carrent,
-    jobit,
-    tripguide,
-    threejs,
-    computerfallback,
-  } from "../assets";
-  
-  export const navLinks = [
-    {
-      id: "about",
-      title: "About",
-    },
-    {
-      id: "work",
-      title: "Work",
-    },
-    {
-      id: "contact",
-      title: "Contact",
-    },
-  ];
-  
-  const services = [
-    {
-      title: "Web Developer & API Engineer",
-      icon: web,
-    },
-    {
-      title: "Back-End Developer & Cloud Architect",
-      icon: mobile,
-    },
-    {
-      title: "Data Analyst & AI Developer",
-      icon: backend,
-    },
-    {
-      title: "STEM Educator & Content Creator",
-      icon: creator,
-    },
-  ];
-    const fallbackimages = [
-      {
-        alt: "Computer Image",
-        image: computerfallback,
-      },
-    ];
-  const technologies = [
-    {
-      name: "Python",
-      icon: python,
-    },
-    {
-      name: "C#",
-      icon: csharp,
-    },
-    {
-      name: "SQL",
-      icon: sql,
-    },
-    {
-      name: "MongoDB",
-      icon: mongodb,
-    },
-    {
-      name: "Azure",
-      icon: azure,
-    },
-    {
-      name: "AWS",
-      icon: aws,
-    },
-    {
-      name: "React JS",
-      icon: reactjs,
-    }, 
-    {
-      name: "Three JS",
-      icon: threejs,
-    },
-    {
-      name: "git",
-      icon: git,
-    },
-    {
-      name: "Postman",
-      icon: postman,
-    },
-    {
-      name: "docker",
-      icon: docker,
-    },
-    {
-      name: "Jenkins",
-      icon: jenkins,
-    },
-  ];
-  const experiences = [
-    {
-      title: "Software Engineer Intern",
-      company_name: "Epicor",
-      icon: epicor,
-      iconBg: "#214F63",
-      date: "Feb 2025 - Present",
-      points: [
-        "Developed and optimized internal data management tools in C# and SQL to accelerate ERP data import processes, improving efficiency for both client-side and server-side workflows.",
-        "Executed comprehensive debugging and issue resolution within Agile sprints, utilizing Postman for API testing and implementing manual and unit tests to ensure software reliability in a no-QA environment.",
-        "Collaborated with cross-functional teams using Azure DevOps and Git for version control, code reviews, and sprint planning, contributing to consistent and well-documented software delivery.",
-      ],
-    },
-    {
-      title: "Applications Engineer Intern",
-      company_name: "Steelcase Inc",
-      icon: steelcase,
-      iconBg: "#EEB83D",
-      date: "May 2024 - Feb 2025",
-      points: [
-        "Engineered and deployed robust web applications on Azure utilizing C#, seamlessly integrating company-specific and third-party APIs to support over 100 business and non-business designers.",
-        "Developed and optimized in-house APIs for AI-driven smart template generation and automated design conversion to Revit files, enhancing the compatibility and functionality of the company’s 3D modeling tools.",
-        "Oversaw the release cycles and deployment processes for software extensions and APIs, employing continuous integration and delivery (CI/CD) practices to ensure smooth updates and feature enhancements.",
-      ],
-    },
-    {
-      title: "Business Data Analyst Intern",
-      company_name: "Steelcase Inc",
-      icon: steelcase,
-      iconBg: "#EEB83D",
-      date: "Jan 2024 - May 2024",
-      points: [
-        "Conducted thorough data validation processes by verifying information provided by external or company dealers against the company's database standards and third-party sources, ensuring accuracy and integrity of entries.",
-        "Facilitated integration of data entries from internal databases into Salesforce accounts, enhancing support for the Sales and Operations teams in the company.",
-        "Collaborated with third-party database provider to facilitate updates and integration with internal company database, ensuring data synchronization.",
-      ],
-    },
-    {
-      title: "Middle School Mentor (Volunteer) ",
-      company_name: "Mathematical Olympiad in Mexico",
-      icon: omm,
-      iconBg: "#E6DEDD",
-      date: "Nov 2022 -  Present",
-      points: [
-        "Conducted engaging mathematics classes for students aged 9-15, employing varied teaching techniques to accommodate different learning styles and foster a supportive learning environment.",
-        "Designed and assessed mathematics exams aligned with competition standards, ensuring the appropriate level of challenge and rigor while evaluating student comprehension effectively.",
-        "Actively participated as a coach and staff member in national mathematics competitions and events, providing invaluable guidance and support to students, contributing to their growth and success in competitive mathematics.",
-      ],
-    },
-    
-  ];
-  
-  const testimonials = [
-    {
-      testimonial:
+  blackrock,
+  microsoft,
+  dmxfinancial,
+  cimat,
+  epicor,
+  steelcase,
+  marianagarza,
+  diegocastaneda,
+  emiliohernandez,
+} from "../assets";
+
+// Single source of truth for the site's content (mirrors the resume).
+
+export const profile = {
+  name: "Max Zermeno",
+  firstName: "Max",
+  role: "Software Engineer",
+  email: "maxzermeno03@gmail.com",
+  current: { role: "Software Engineer Intern", company: "BlackRock" },
+};
+
+export const socials = [
+  { name: "GitHub", handle: "mazerman03", href: "https://github.com/mazerman03", icon: "github" },
+  { name: "LinkedIn", handle: "max-zermeno", href: "https://www.linkedin.com/in/max-zermeno/", icon: "linkedin" },
+  { name: "Email", handle: "maxzermeno03@gmail.com", href: "mailto:maxzermeno03@gmail.com", icon: "mail" },
+];
+
+export const navLinks = [
+  { id: "about", title: "About" },
+  { id: "work", title: "Experience" },
+  { id: "skills", title: "Skills" },
+  { id: "projects", title: "Projects" },
+  { id: "contact", title: "Contact" },
+];
+
+export const services = [
+  {
+    title: "Software Engineer & API Developer",
+    description: "Backend services, APIs and data pipelines in Python, C#, TypeScript and SQL.",
+    icon: "code",
+  },
+  {
+    title: "Back-End Developer & Cloud Architect",
+    description: "Docker, CI/CD and Azure/AWS deployments built for reproducible releases.",
+    icon: "cloud",
+  },
+  {
+    title: "Generative AI & Data Scientist",
+    description: "AI agents, RAG pipelines and MCP integrations grounded in real company data.",
+    icon: "brain",
+  },
+  {
+    title: "Mathematics & Complex Systems",
+    description: "Involved with the mathematical and informatics olympiads; drawn to the study of complex dynamical systems.",
+    icon: "sigma",
+  },
+];
+
+export const experiences = [
+  {
+    title: "Software Engineer Intern",
+    company_name: "BlackRock",
+    icon: blackrock,
+    location: "Mexico",
+    date: "Jun 2026 – Present",
+    current: true,
+    points: [
+      "Owned the end-to-end migration of a scripted trading-violation rule to a stateless implementation on a new platform processing millions of orders per day, paving the way for migrating future scripted rules to the stateless architecture.",
+      "Built an internal AI agent and orchestration platform on the Temporal SDK that generates YAML workflow definitions for automated report generation, connecting multiple data sources and used by an internal reporting team.",
+      "Containerized internal applications with Docker and deployed them via CI/CD pipelines for reproducible releases.",
+    ],
+    tags: ["Temporal", "AI Agents", "Docker", "CI/CD"],
+  },
+  {
+    title: "Software Engineer Intern",
+    company_name: "Microsoft",
+    icon: microsoft,
+    location: "Remote",
+    date: "Feb 2026 – Jun 2026",
+    points: [
+      "Engineered an agent integration with a GRAIL MCP layer, building a telemetry ingestion pipeline that stores context in a Neo4j graph database for real-time incident investigation.",
+      "Designed a scalable pipeline enabling cross-team integration of telemetry table context, and developed sub-agents for on-call engineers to investigate production incidents, serving over 1,000 engineers globally.",
+      "Built end-to-end using Python, TypeScript, C#, KQL, and Neo4j, following enterprise CI/CD practices.",
+    ],
+    tags: ["Python", "TypeScript", "C#", "KQL", "Neo4j", "MCP"],
+  },
+  {
+    title: "Data Scientist Intern",
+    company_name: "Dmx Financial",
+    icon: dmxfinancial,
+    location: "Nuevo León, Mexico",
+    date: "Oct 2025 – Feb 2026",
+    points: [
+      "Built a generative AI chatbot serving 300+ employees across Mexico to create credit offers, analyze credit exposure, and query company policies through natural conversation.",
+      "Implemented a RAG pipeline using Azure OpenAI and Azure AI Search to ground responses in verified company documentation, collaborating across multiple teams with CI/CD best practices.",
+    ],
+    tags: ["Azure OpenAI", "Azure AI Search", "RAG"],
+  },
+  {
+    title: "Student Researcher – CS",
+    company_name: "CIMAT & UANL",
+    icon: cimat,
+    location: "Nuevo León, Mexico",
+    date: "Jul 2025 – Aug 2025",
+    points: [
+      "Simulated and visualized emergent population cycles in hybrid cellular automata on toroidal grids using Python and NumPy.",
+      "Developed a Python ML classifier to match hyperheuristics with optimization problems.",
+    ],
+    tags: ["Python", "NumPy", "Machine Learning"],
+  },
+  {
+    title: "Software Engineer Intern",
+    company_name: "Epicor Software",
+    icon: epicor,
+    location: "Nuevo León, Mexico",
+    date: "Feb 2025 – Jul 2025",
+    points: [
+      "Built C# and SQL backend systems automating Excel/JSON data imports, unit-tested with NUnit in an Agile workflow.",
+    ],
+    tags: ["C#", "SQL", "NUnit"],
+  },
+  {
+    title: "Software Engineer Intern",
+    company_name: "Steelcase Inc.",
+    icon: steelcase,
+    location: "Nuevo León, Mexico",
+    date: "Jan 2024 – Feb 2025",
+    points: [
+      "Built C# web apps and optimized Azure APIs for AI-driven templates and Revit conversions for 100+ designers.",
+    ],
+    tags: ["C#", "Azure"],
+  },
+];
+
+export const skills = [
+  {
+    title: "Languages",
+    icon: "code",
+    items: ["Python", "TypeScript", "JavaScript", "Java", "C#", "C++", "C", "SQL", "KQL", "HTML", "CSS"],
+  },
+  {
+    title: "Backend & Cloud",
+    icon: "server",
+    items: ["Docker", "CI/CD", "Jenkins", "Git", "Linux", "AWS", "Azure", "MySQL", "Neo4j", "Postman", "FFmpeg"],
+  },
+  {
+    title: "AI",
+    icon: "cpu",
+    items: ["Generative AI", "AI Agents", "RAG", "MCP", "LangChain", "Google ADK", "Machine Learning"],
+  },
+  {
+    title: "Other",
+    icon: "compass",
+    items: ["Data Structures & Algorithms", "Unit Testing", "Agile", "English (C2)"],
+  },
+];
+
+export const projects = [
+  {
+    name: "Self-Hosted Media Server",
+    description:
+      "Built and operate a media server on personal bare-metal hardware, handling video transcoding and encoding with FFmpeg and managing the host, storage, and networking end to end without cloud services.",
+    tags: ["Linux", "FFmpeg", "Docker"],
+    icon: "film",
+    badge: "Personal infrastructure",
+  },
+  {
+    name: "File Conversion MCP Server",
+    description:
+      "A proprietary MCP server built for Microsoft employees that converts emails, images, and OneNote pages to Markdown so AI agents can use them as context.",
+    tags: ["Python", "TypeScript", "MCP"],
+    icon: "file",
+    badge: "Internal · Microsoft",
+  },
+  {
+    name: "Anomaly Detector in Server Usage",
+    description:
+      "Analyzed server data to detect anomalies and predict resource usage with AI. Cleaned and processed real-time JSON performance data with trained ARIMA models.",
+    tags: ["Python", "Pandas", "NumPy"],
+    icon: "activity",
+    source_code_link: "https://github.com/mazerman03/legacy--AnomalyDetector",
+  },
+  {
+    name: "Bank REST API",
+    description:
+      "Developed a secure REST API with JWT authorization and a database-first approach using C#, MS-SQL, and Azure. Tested with Postman for endpoint validation.",
+    tags: ["C#", "MS-SQL", "Azure"],
+    icon: "landmark",
+    source_code_link: "https://github.com/mazerman03",
+  },
+];
+
+export const testimonials = [
+  {
+    testimonial:
       "Max has a talent for transforming ideas into real, impactful solutions. His mix of creativity and technical skill is unmatched!",
-      name: "Mariana Garza",
-      designation: "Campus Leader",
-      company: "Notion",
-      image: marianagarza,
-    },
-    {
-      testimonial:
+    name: "Mariana Garza",
+    designation: "Campus Leader",
+    company: "Notion",
+    image: marianagarza,
+  },
+  {
+    testimonial:
       "Working with Max is a breeze. He’s collaborative, open to feedback, and always keeps the energy positive.",
-      name: "Emilio Hernandez",
-      designation: "Computer Research Assistant",
-      company: "Loyola University",
-      image: emiliohernandez,
-    },
-    {
-      testimonial:
-        "Max made sure our project launched smoothly and ahead of schedule. He’s reliable, efficient, and exceeds expectations.",
-      name: "Diego Alvarado",
-      designation: "IT Applications Intern",
-      company: "Schneider Electric",
-      image: diegocastaneda,
-    },
-  ];
-  
-  const projects = [
-    {
-      name: "Anime CRUD App",
-      description:
-        "Flask web-app for managing an anime database (CRUD). Deployed in Docker with MySQL and Jenkins for automated redeployment.",
-      tags: [
-        {
-          name: "Python",
-          color: "pink-text-gradient",
-        },
-        {
-          name: "Flask",
-          color: "green-text-gradient",
-        },
-        {
-          name: "Docker",
-          color: "blue-text-gradient",
-        },
-      ],
-      image: flaskdocker,
-      source_code_link: "https://github.com/mazerman03/Flask-CRUD-PIA",
-    },
-    {
-      name: "Anomaly Detector In Server Usage",
-      description:
-        "Cleaned and analyzed real time data from server performance as json to recognize anomalies in server usage. While using an AI trained model to predict daily server usage.",
-      tags: [
-        {
-          name: "Python",
-          color: "blue-text-gradient",
-        },
-        {
-          name: "Pandas",
-          color: "green-text-gradient",
-        },
-        {
-          name: "ARIMA",
-          color: "pink-text-gradient",
-        },
-      ],
-      image: anomalydetector,
-      source_code_link: "https://github.com/mazerman03/legacy--AnomalyDetector",
-    },
-    {
-      name: "AI Powered Finance Coach and Advisor",
-      description:
-        " NLP model trained on financial education books and curated data to help a specific bank provide information and guide possible customers as a webapp chatbot",
-      tags: [
-        {
-          name: "Python",
-          color: "green-text-gradient",
-        },
-        {
-          name: "React",
-          color: "blue-text-gradient",
-        },
-        {
-          name: "LangChain",
-          color: "pink-text-gradient",
-        },
-      ],
-      image: atratohack,
-      source_code_link: "https://github.com/mazerman03/service-desk-chatbot",
-    },
-  ];
-  
-  export { services, fallbackimages, technologies, experiences, testimonials, projects };
+    name: "Emilio Hernandez",
+    designation: "Computer Research Assistant",
+    company: "Loyola University",
+    image: emiliohernandez,
+  },
+  {
+    testimonial:
+      "Max made sure our project launched smoothly and ahead of schedule. He’s reliable, efficient, and exceeds expectations.",
+    name: "Diego Alvarado",
+    designation: "IT Applications Intern",
+    company: "Schneider Electric",
+    image: diegocastaneda,
+  },
+];
