@@ -15,27 +15,6 @@ const Footer = () => {
           <p className="text-sm text-muted">
             © {year} {profile.name}. Built with React, Three.js and Tailwind CSS.
           </p>
-          <p className="max-w-xl text-xs leading-relaxed text-muted">
-            Chess models from{" "}
-            <a
-              href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ABeautifulGame"
-              target="_blank"
-              rel="noreferrer"
-              className="underline decoration-line-strong underline-offset-2 hover:text-secondary"
-            >
-              “A Beautiful Game”
-            </a>{" "}
-            by ASWF &amp; Ed Mackey, licensed{" "}
-            <a
-              href="https://creativecommons.org/licenses/by/4.0/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline decoration-line-strong underline-offset-2 hover:text-secondary"
-            >
-              CC BY 4.0
-            </a>
-            .
-          </p>
         </div>
 
         <ul className="flex gap-3" aria-label="Social links">
