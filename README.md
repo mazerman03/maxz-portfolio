@@ -37,15 +37,6 @@ Site content (experience, projects, skills) lives in `src/constants/index.js`.
 
 ---
 
-## Credits
-
-- 3D chess knight and king: extracted from ["A Beautiful Game"](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ABeautifulGame)
-  (© 2020 ASWF / MaterialX Project, © 2022 Ed Mackey), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-  See `public/models/CREDITS.md` for the changes made.
-
----
-
-
 ## Deployment
 
 This website is hosted at [mzermeno.com](https://mzermeno.com). 
