@@ -1,3 +1,5 @@
+import typography from "@tailwindcss/typography";
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
@@ -40,7 +42,50 @@ export default {
         blink: "blink 1.1s step-end infinite",
         "scroll-dot": "scrollDot 1.8s ease-in-out infinite",
       },
+      // `prose-site`: article text for blog posts, in the site's black & green palette.
+      typography: {
+        site: {
+          css: {
+            "--tw-prose-body": "#d4d4d4",
+            "--tw-prose-headings": "#ffffff",
+            "--tw-prose-lead": "#a3a3a3",
+            "--tw-prose-links": "#4ade80",
+            "--tw-prose-bold": "#ffffff",
+            "--tw-prose-counters": "#8b8b8b",
+            "--tw-prose-bullets": "#22c55e",
+            "--tw-prose-hr": "#1f1f1f",
+            "--tw-prose-quotes": "#f5f5f5",
+            "--tw-prose-quote-borders": "#22c55e",
+            "--tw-prose-captions": "#8b8b8b",
+            "--tw-prose-kbd": "#f5f5f5",
+            "--tw-prose-kbd-shadows": "255 255 255",
+            "--tw-prose-code": "#f5f5f5",
+            "--tw-prose-pre-code": "#e5e5e5",
+            "--tw-prose-pre-bg": "#0c0c0c",
+            "--tw-prose-th-borders": "#2e2e2e",
+            "--tw-prose-td-borders": "#1f1f1f",
+            a: {
+              textDecorationThickness: "1px",
+              textUnderlineOffset: "3px",
+              transition: "color 0.2s",
+            },
+            "a:hover": { color: "#86efac" },
+            "h2, h3, h4": { letterSpacing: "-0.01em" },
+            // Inline code as a small chip instead of backticks.
+            "code::before": { content: "none" },
+            "code::after": { content: "none" },
+            ":not(pre) > code": {
+              backgroundColor: "#131313",
+              border: "1px solid #1f1f1f",
+              borderRadius: "0.375rem",
+              padding: "0.125em 0.375em",
+              fontWeight: "500",
+            },
+            pre: { border: "1px solid #1f1f1f", borderRadius: "0.75rem" },
+          },
+        },
+      },
     },
   },
-  plugins: [],
+  plugins: [typography],
 };

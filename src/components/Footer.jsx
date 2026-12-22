@@ -1,6 +1,7 @@
 import { profile, socials } from "../constants";
 import { LogoMark } from "./Icons";
 import { icons } from "./iconMap";
+import SectionLink from "./ui/SectionLink";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -8,10 +9,10 @@ const Footer = () => {
     <footer className="border-t border-line">
       <div className="container-page flex flex-col gap-8 py-10 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-3">
-          <a href="#top" className="inline-flex items-center gap-2.5 rounded-md">
+          <SectionLink id="top" className="inline-flex items-center gap-2.5 rounded-md">
             <LogoMark className="h-7 w-7" />
             <span className="font-semibold tracking-tight text-white">{profile.name}</span>
-          </a>
+          </SectionLink>
           <p className="text-sm text-muted">
             © {year} {profile.name}. Built with React, Three.js and Tailwind CSS.
           </p>

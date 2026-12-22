@@ -1,0 +1,10 @@
+# Hostinger (LiteSpeed/Apache): the site is a single-page app, so addresses such as /blog and
+# /blog/<post> are served index.html and the app shows the right page. Real files still win.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

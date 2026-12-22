@@ -58,6 +58,34 @@ export const ArrowUpRightIcon = (props) => (
   </svg>
 );
 
+export const ArrowLeftIcon = (props) => (
+  <svg {...stroke(props)}>
+    <path d="m12 19-7-7 7-7" />
+    <path d="M19 12H5" />
+  </svg>
+);
+
+export const SearchIcon = (props) => (
+  <svg {...stroke(props)}>
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>
+);
+
+export const ClockIcon = (props) => (
+  <svg {...stroke(props)}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 6v6l4 2" />
+  </svg>
+);
+
+export const LinkIcon = (props) => (
+  <svg {...stroke(props)}>
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  </svg>
+);
+
 export const MapPinIcon = (props) => (
   <svg {...stroke(props)}>
     <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />

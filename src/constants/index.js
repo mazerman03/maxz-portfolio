@@ -34,6 +34,12 @@ export const navLinks = [
   { id: "contact", title: "Contact" },
 ];
 
+// Copy for the /blog page. Posts themselves are written in Ghost (write.mzermeno.com).
+export const blogPage = {
+  title: "Writing.",
+  lead: "Notes on what I'm building and learning: backend systems, AI agents, cloud, and the math I can't stop thinking about.",
+};
+
 export const services = [
   {
     title: "Software Engineer & API Developer",
@@ -212,8 +218,8 @@ export const testimonials = [
     testimonial:
       "Max made sure our project launched smoothly and ahead of schedule. He’s reliable, efficient, and exceeds expectations.",
     name: "Diego Alvarado",
-    designation: "IT Applications Intern",
-    company: "Schneider Electric",
+    designation: "Data Analyst Intern",
+    company: "DiDi",
     image: diegocastaneda,
   },
 ];
